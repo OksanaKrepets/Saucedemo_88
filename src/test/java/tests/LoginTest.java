@@ -9,6 +9,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class LoginTest extends BaseTest {
+    @BeforeEach
+    public void openLoginPage() {
+        loginPage.open();
+    }
+
     @ParameterizedTest(name = "Проверка входа: логин {0} и пароль {1}")
     @DisplayName("Проверка авторизации с некорректными данными")
     @Order(2)
@@ -21,7 +26,6 @@ public class LoginTest extends BaseTest {
     })
 
     public void lockedUserLogin(String username, String password, String expectedError) {
-        loginPage.open();
         loginPage.login(username, password);
 
         assertTrue(loginPage.errorMsgVisible());
@@ -33,7 +37,6 @@ public class LoginTest extends BaseTest {
     @Tag("login")
     @DisplayName("Проверка авторизации с корректными данными")
     public void correctLogin() {
-        loginPage.open();
         loginPage.login("standard_user", "secret_sauce");
 
         assertEquals(productsPage.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
