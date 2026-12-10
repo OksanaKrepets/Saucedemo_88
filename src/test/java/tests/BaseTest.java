@@ -22,7 +22,6 @@ public class BaseTest {
         ChromeOptions options = new ChromeOptions();
 
         options.addArguments("headless");
-
         options.addArguments("start-maximized");
         options.addArguments("incognito");
 

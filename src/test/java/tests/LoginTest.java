@@ -1,35 +1,50 @@
 package tests;
 
+import enums.LoginError;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import testdata.TestData;
+import user.User;
 
+import java.util.stream.Stream;
+
+import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static user.UserFactory.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class LoginTest extends BaseTest {
+    static Stream<Arguments> invalidLoginData() {
+        return Stream.of(
+                Arguments.of(Named.of("withLockedUserPermission", withLockedUserPermission()),
+                        LoginError.LOCKED_USER.getErrorMessage()),
+                Arguments.of(Named.of("withInvalidLogin", withInvalidLogin()),
+                        LoginError.INVALID_LOGIN.getErrorMessage()),
+                Arguments.of(Named.of("withNoPassword", withNoPassword()),
+                        LoginError.EMPTY_PASSWORD.getErrorMessage()),
+                Arguments.of(Named.of("withNoLogin", withNoLogin()), LoginError.EMPTY_LOGIN.getErrorMessage())
+        );
+    }
+
     @BeforeEach
     public void openLoginPage() {
         loginPage.open();
     }
 
-    @ParameterizedTest(name = "Проверка входа: логин {0} и пароль {1}")
+    @ParameterizedTest(name = "Проверка входа {0}")
+    @MethodSource("invalidLoginData")
     @DisplayName("Проверка авторизации с некорректными данными")
     @Order(2)
     @Tag("login")
-    @CsvSource({
-            "locked_out_user, secret_sauce, 'Epic sadface: Sorry, this user has been locked out.'",
-            "Standard_user, secret_sauce, 'Epic sadface: Username and password do not match any user in this service'",
-            "standard_user, '', 'Epic sadface: Password is required'",
-            "'', secret_sauce, 'Epic sadface: Username is required'"
-    })
 
-    public void lockedUserLogin(String username, String password, String expectedError) {
-        loginPage.login(username, password);
+    public void invalidLogin(User user, String expectedError) {
+        loginPage.login(user);
 
         assertTrue(loginPage.errorMsgVisible());
-        assertEquals(loginPage.getErrorMsgText(), expectedError);
+        assertEquals(expectedError, loginPage.getErrorMsgText());
     }
 
     @RepeatedTest(2)
@@ -37,12 +52,12 @@ public class LoginTest extends BaseTest {
     @Tag("login")
     @DisplayName("Проверка авторизации с корректными данными")
     public void correctLogin() {
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
 
-        assertEquals(productsPage.getCurrentUrl(), "https://www.saucedemo.com/inventory.html");
+        assertEquals(TestData.PRODUCTS_URL, productsPage.getCurrentUrl(), "Страница каталога не открылась");
         assertTrue(productsPage.getCurrentUrl().contains("inventory.html"));
 
         assertTrue(productsPage.pageTitleVisible());
-        assertEquals(productsPage.getTitleText(), "Products");
+        assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText(), "Заголовок страницы не соответствует");
     }
 }
