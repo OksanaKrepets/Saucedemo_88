@@ -1,6 +1,7 @@
 package tests;
 
 import enums.Product;
+import io.qameta.allure.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,16 +10,16 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.MethodOrderer;
 import testdata.TestData;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import static enums.TitleNaming.CART;
 import static user.UserFactory.withAdminPermission;
 
+@Epic("Корзина")
+@Feature("Подготовка к оформлению заказа")
+@Owner("Имя Фамилия @Chat")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class CartTest extends BaseTest {
-
     private final List<Product> productsInCart = List.of(
             Product.BIKE_LIGHT,
             Product.FLEECE_JACKET,
@@ -31,10 +32,16 @@ public class CartTest extends BaseTest {
         loginPage.login(withAdminPermission());
 
         for (Product product : productsInCart) {
-            productsPage.addItemToCart(product.getItemId());
+            productsPage.addItemToCart(product);
         }
     }
 
+    @TmsLink("Saucedemo_88")
+    @Story("Отображение корзины с добавленными товарами")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("Пользователь авторизован, в корзину добавлены три товара. Открываем корзину. "
+            + "Ожидаем: счётчик отображается и показывает 3, открыт URL корзины, "
+            + "заголовок страницы корректный, количество и названия товаров совпадают с добавленными")
     @Test
     @DisplayName("Проверка содержимого корзины")
     @Order(1)
@@ -62,6 +69,11 @@ public class CartTest extends BaseTest {
                 "Названия товаров в корзине не соответствуют ожидаемым");
     }
 
+    @TmsLink("Saucedemo_88")
+    @Story("Отображение кнопки оформления заказа")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("Пользователь авторизован, в корзину добавлены три товара. Открываем корзину. "
+            + "Ожидаем: кнопка Checkout отображается и имеет ожидаемый цвет фона")
     @Test
     @DisplayName("Проверка кнопки Checkout")
     @Order(2)

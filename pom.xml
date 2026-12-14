@@ -15,6 +15,7 @@
         <junit.version>5.10.2</junit.version>
         <selenium.version>4.52.0</selenium.version>
         <lombok.version>1.18.44</lombok.version>
+        <aspectjweaver.version>1.9.25.1</aspectjweaver.version>
     </properties>
 
     <dependencies>
@@ -29,11 +30,51 @@
             <version>${selenium.version}</version>
         </dependency>
         <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+            <version>${aspectjweaver.version}</version>
+        </dependency>
+        <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>${lombok.version}</version>
             <scope>provided</scope>
         </dependency>
+        <!-- Source: https://mvnrepository.com/artifact/io.qameta.allure/allure-junit5 -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-junit5</artifactId>
+            <version>2.35.5</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
+
+    <build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.5.2</version>
+            <configuration>
+                <argLine>
+                    -javaagent:${settings.localRepository}/org/aspectj/aspectjweaver/${aspectjweaver.version}/aspectjweaver-${aspectjweaver.version}.jar
+                </argLine>
+
+            </configuration>
+        </plugin>
+        <plugin>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-maven</artifactId>
+            <version>2.10.0</version>
+            <configuration>
+                <reportVersion>2.35.1</reportVersion>
+                <allureDownloadUrl>
+                    https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/%s/allure-commandline-%s.zip
+                </allureDownloadUrl>
+            </configuration>
+        </plugin>
+
+    </plugins>
+    </build>
 
 </project>

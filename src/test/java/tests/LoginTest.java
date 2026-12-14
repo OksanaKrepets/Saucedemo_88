@@ -1,20 +1,22 @@
 package tests;
 
 import enums.LoginError;
+import io.qameta.allure.*;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import testdata.TestData;
 import user.User;
-
 import java.util.stream.Stream;
-
 import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.*;
 
+@Epic("Авторизация")
+@Feature("Вход по логину и паролю")
+@Owner("Имя Фамилия @Chat")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class LoginTest extends BaseTest {
     static Stream<Arguments> invalidLoginData() {
@@ -25,7 +27,8 @@ public class LoginTest extends BaseTest {
                         LoginError.INVALID_LOGIN.getErrorMessage()),
                 Arguments.of(Named.of("withNoPassword", withNoPassword()),
                         LoginError.EMPTY_PASSWORD.getErrorMessage()),
-                Arguments.of(Named.of("withNoLogin", withNoLogin()), LoginError.EMPTY_LOGIN.getErrorMessage())
+                Arguments.of(Named.of("withNoLogin", withNoLogin()),
+                        LoginError.EMPTY_LOGIN.getErrorMessage())
         );
     }
 
@@ -34,12 +37,17 @@ public class LoginTest extends BaseTest {
         loginPage.open();
     }
 
+    @TmsLink("Saucedemo_88")
+    @Story("Отказ во входе с некорректными данными")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("Открываем страницу авторизации и пытаемся войти с некорректными данными: "
+            + "заблокированный пользователь, неверный логин, пустой пароль, пустой логин. "
+            + "Ожидаем: отображается сообщение об ошибке с текстом, соответствующим каждому случаю")
     @ParameterizedTest(name = "Проверка входа {0}")
     @MethodSource("invalidLoginData")
     @DisplayName("Проверка авторизации с некорректными данными")
     @Order(2)
     @Tag("login")
-
     public void invalidLogin(User user, String expectedError) {
         loginPage.login(user);
 
@@ -47,6 +55,12 @@ public class LoginTest extends BaseTest {
         assertEquals(expectedError, loginPage.getErrorMsgText());
     }
 
+    @TmsLink("Saucedemo_88")
+    @Story("Успешный вход с корректными данными")
+    @Severity(SeverityLevel.BLOCKER)
+    @Description("Открываем страницу авторизации и входим под корректными данными. "
+            + "Ожидаем: открывается страница каталога, "
+            + "заголовок страницы отображается и соответствует «Products»")
     @RepeatedTest(2)
     @Order(1)
     @Tag("login")
@@ -58,6 +72,7 @@ public class LoginTest extends BaseTest {
         assertTrue(productsPage.getCurrentUrl().contains("inventory.html"));
 
         assertTrue(productsPage.pageTitleVisible());
-        assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText(), "Заголовок страницы не соответствует");
+        assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText(),
+                "Заголовок страницы не соответствует");
     }
 }

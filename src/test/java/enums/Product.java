@@ -15,6 +15,11 @@ public enum Product {
     T_SHIRT_RED("test.allthethings()-t-shirt-(red)",
             "Test.allTheThings() T-Shirt (Red)");
 
-    private String itemId;
-    private String displayName;
+    @Override
+    public String toString() {
+        return displayName;
+    }
+
+    private final String itemId;
+    private final String displayName;
 }
