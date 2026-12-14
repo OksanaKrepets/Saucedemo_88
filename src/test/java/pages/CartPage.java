@@ -3,6 +3,7 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,6 +41,7 @@ public class CartPage extends BasePage {
     }
 
     public String getPageTitle() {
+        wait.until((ExpectedConditions.visibilityOfElementLocated(title)));
         return driver.findElement(title).getText();
     }
 

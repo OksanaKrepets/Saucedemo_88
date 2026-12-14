@@ -1,5 +1,6 @@
 package tests;
 
+import enums.Product;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
@@ -7,35 +8,30 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.MethodOrderer;
+import testdata.TestData;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import static enums.TitleNaming.CART;
+import static user.UserFactory.withAdminPermission;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class CartTest extends BaseTest {
 
-    private static final String EXPECTED_CART_URL =
-            "https://www.saucedemo.com/cart.html";
-    private static final String EXPECTED_CART_TITLE = "Your Cart";
-
-    private final List<String> goodsList = List.of(
-            "sauce-labs-bike-light",
-            "sauce-labs-fleece-jacket",
-            "test.allthethings()-t-shirt-(red)"
-    );
-
-    private final List<String> expectedGoodsNames = List.of(
-            "Sauce Labs Bike Light",
-            "Sauce Labs Fleece Jacket",
-            "Test.allTheThings() T-Shirt (Red)"
+    private final List<Product> productsInCart = List.of(
+            Product.BIKE_LIGHT,
+            Product.FLEECE_JACKET,
+            Product.T_SHIRT_RED
     );
 
     @BeforeEach
     public void setUpCart() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
 
-        for (String itemId : goodsList) {
-            productsPage.addItemToCart(itemId);
+        for (Product product : productsInCart) {
+            productsPage.addItemToCart(product.getItemId());
         }
     }
 
@@ -46,19 +42,24 @@ public class CartTest extends BaseTest {
         productsPage.openCart();
 
         Assertions.assertTrue(cartPage.cartCounterIsVisible(),
-                "Счетчик корзины виден");
-        Assertions.assertEquals(goodsList.size(), cartPage.getCartCounterValue(),
-                "Счетчик корзины показывает количество добавленных товаров");
-        Assertions.assertEquals(EXPECTED_CART_URL, cartPage.getCurrentUrl(), "Открыта страница корзины");
-        Assertions.assertEquals(EXPECTED_CART_TITLE, cartPage.getPageTitle(),
-                "Заголовок страницы корзины корректный");
+                "Счетчик корзины не отображается");
+        Assertions.assertEquals(productsInCart.size(), cartPage.getCartCounterValue(),
+                "Счетчик корзины не показывает верно количество добавленных товаров");
+        Assertions.assertEquals(TestData.CART_URL, cartPage.getCurrentUrl(), "Страница корзины не открылась");
+        Assertions.assertEquals(CART.getDisplayName(), cartPage.getPageTitle(),
+                "Заголовок страницы корзины некорректный");
 
+        List<String> expectedGoodsNames = new ArrayList<>();
+
+        for (Product product : productsInCart) {
+            expectedGoodsNames.add(product.getDisplayName());
+        }
         List<String> actualGoodsNames = cartPage.getProductsNames();
 
         Assertions.assertEquals(expectedGoodsNames.size(), actualGoodsNames.size(),
-                "Количество товаров в корзине соответствует ожидаемому");
+                "Количество товаров в корзине не соответствует ожидаемому");
         Assertions.assertEquals(expectedGoodsNames, actualGoodsNames,
-                "Названия товаров в корзине соответствуют ожидаемым");
+                "Названия товаров в корзине не соответствуют ожидаемым");
     }
 
     @Test
@@ -67,8 +68,8 @@ public class CartTest extends BaseTest {
     public void checkCheckoutButton() {
         productsPage.openCart();
 
-        Assertions.assertTrue(cartPage.checkoutButtonIsVisible(), "Кнопка Checkout отображается");
-        Assertions.assertEquals("rgba(61, 220, 145, 1)", cartPage.getCheckoutButtonColor(),
-                "Цвет фона кнопки Checkout соответствует ожидаемому");
+        Assertions.assertTrue(cartPage.checkoutButtonIsVisible(), "Кнопка Checkout не отображается");
+        Assertions.assertEquals(TestData.CHECKOUT_BUTTON_COLOR, cartPage.getCheckoutButtonColor(),
+                "Цвет фона кнопки Checkout не соответствует ожидаемому");
     }
 }
