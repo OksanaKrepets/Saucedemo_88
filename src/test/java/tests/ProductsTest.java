@@ -47,7 +47,7 @@ public class ProductsTest extends BaseTest {
     @Order(2)
     @Tag("cart")
     public void addItemsToCart() {
-        productsPage.addItemsToCart(4);
+        productsPage.addItemsToCart(3);
 
         Assertions.assertTrue(productsPage.isCartBadgeVisible(), "Счетчик корзины не отображается");
         Assertions.assertEquals("3", productsPage.getCartBadgeCount(),
