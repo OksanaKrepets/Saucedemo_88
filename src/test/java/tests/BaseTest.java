@@ -7,10 +7,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import pages.CartPage;
 import pages.LoginPage;
 import pages.ProductsPage;
-import pages.CartPage;
 import utils.AllureScreenshotExtension;
+
 import java.time.Duration;
 
 @ExtendWith(AllureScreenshotExtension.class)
@@ -40,6 +41,8 @@ public class BaseTest {
     @Step("Закрываем браузер")
     @AfterEach
     public void tearDown() {
-        driver.quit();
+        if (driver != null) {
+            driver.quit();
+        }
     }
 }

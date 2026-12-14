@@ -4,6 +4,7 @@ import enums.Product;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.*;
 import testdata.TestData;
+
 import static user.UserFactory.withAdminPermission;
 
 @Epic("Каталог товаров")

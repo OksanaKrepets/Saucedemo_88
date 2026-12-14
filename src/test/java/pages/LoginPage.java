@@ -8,7 +8,6 @@ import user.User;
 /**
  * Страница авторизации
  */
-
 public class LoginPage extends BasePage {
     private final By loginInput = By.cssSelector("#user-name");
     private final By passwordInput = By.id("password");
@@ -19,20 +18,24 @@ public class LoginPage extends BasePage {
     public LoginPage(WebDriver driver) {
         super(driver);
     }
+
     @Step("Открываем нужную страницу")
     public void open() {
         driver.get(BASE_URL);
     }
+
     @Step("Авторизуемся под кредами: {user.email}, {user.password}")
     public void login(User user) {
         driver.findElement(loginInput).sendKeys(user.getEmail());
         driver.findElement(passwordInput).sendKeys(user.getPassword());
         driver.findElement(submitBtn).click();
     }
+
     @Step("Проверяем, что сообщение об ошибке отображается")
     public boolean errorMsgVisible() {
         return driver.findElement(error).isDisplayed();
     }
+
     @Step("Проверяем, что текст сообщения об ошибке соответствует ожидаемому")
     public String getErrorMsgText() {
         return driver.findElement(errorText).getText();

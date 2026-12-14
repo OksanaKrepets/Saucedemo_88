@@ -2,16 +2,12 @@ package tests;
 
 import enums.Product;
 import io.qameta.allure.*;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Order;
-import org.junit.jupiter.api.TestMethodOrder;
-import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.*;
 import testdata.TestData;
+
 import java.util.ArrayList;
 import java.util.List;
+
 import static enums.TitleNaming.CART;
 import static user.UserFactory.withAdminPermission;
 
@@ -45,6 +41,7 @@ public class CartTest extends BaseTest {
     @Test
     @DisplayName("Проверка содержимого корзины")
     @Order(1)
+    @Tag("cart")
     public void checkCartContents() {
         productsPage.openCart();
 
@@ -77,6 +74,7 @@ public class CartTest extends BaseTest {
     @Test
     @DisplayName("Проверка кнопки Checkout")
     @Order(2)
+    @Tag("cart")
     public void checkCheckoutButton() {
         productsPage.openCart();
 

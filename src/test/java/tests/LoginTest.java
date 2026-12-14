@@ -8,7 +8,9 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import testdata.TestData;
 import user.User;
+
 import java.util.stream.Stream;
+
 import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -51,8 +53,9 @@ public class LoginTest extends BaseTest {
     public void invalidLogin(User user, String expectedError) {
         loginPage.login(user);
 
-        assertTrue(loginPage.errorMsgVisible());
-        assertEquals(expectedError, loginPage.getErrorMsgText());
+        assertTrue(loginPage.errorMsgVisible(), "Сообщение об ошибке не отображается");
+        assertEquals(expectedError, loginPage.getErrorMsgText(),
+                "Текст ошибки не соответствует ожидаемому");
     }
 
     @TmsLink("Saucedemo_88")
@@ -62,16 +65,15 @@ public class LoginTest extends BaseTest {
             + "Ожидаем: открывается страница каталога, "
             + "заголовок страницы отображается и соответствует «Products»")
     @RepeatedTest(2)
+    @DisplayName("Проверка авторизации с корректными данными")
     @Order(1)
     @Tag("login")
-    @DisplayName("Проверка авторизации с корректными данными")
     public void correctLogin() {
         loginPage.login(withAdminPermission());
 
-        assertEquals(TestData.PRODUCTS_URL, productsPage.getCurrentUrl(), "Страница каталога не открылась");
-        assertTrue(productsPage.getCurrentUrl().contains("inventory.html"));
-
-        assertTrue(productsPage.pageTitleVisible());
+        assertEquals(TestData.PRODUCTS_URL, productsPage.getCurrentUrl(),
+                "Страница каталога не открылась");
+        assertTrue(productsPage.pageTitleVisible(), "Заголовок страницы не отображается");
         assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText(),
                 "Заголовок страницы не соответствует");
     }
