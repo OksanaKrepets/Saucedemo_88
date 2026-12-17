@@ -1,22 +1,27 @@
 package tests;
 
+import io.qameta.allure.Step;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import pages.CartPage;
 import pages.LoginPage;
 import pages.ProductsPage;
-import pages.CartPage;
+import utils.AllureScreenshotExtension;
 
 import java.time.Duration;
 
+@ExtendWith(AllureScreenshotExtension.class)
 public class BaseTest {
-    WebDriver driver;
+    public WebDriver driver;
     LoginPage loginPage;
     ProductsPage productsPage;
     CartPage cartPage;
 
+    @Step("Запускаем браузер")
     @BeforeEach
     public void setUp() {
         ChromeOptions options = new ChromeOptions();
@@ -24,6 +29,7 @@ public class BaseTest {
         options.addArguments("headless");
         options.addArguments("start-maximized");
         options.addArguments("incognito");
+        options.addArguments("window-size=1920,1080");
 
         driver = new ChromeDriver(options);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4));
@@ -32,8 +38,11 @@ public class BaseTest {
         cartPage = new CartPage(driver);
     }
 
+    @Step("Закрываем браузер")
     @AfterEach
     public void tearDown() {
-        driver.quit();
+        if (driver != null) {
+            driver.quit();
+        }
     }
 }
