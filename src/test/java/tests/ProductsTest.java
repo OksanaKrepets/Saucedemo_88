@@ -30,11 +30,15 @@ public class ProductsTest extends BaseTest {
     public void addOneItemToCart() {
         productsPage.addItemToCart(Product.BACKPACK);
 
-        Assertions.assertTrue(productsPage.isCartBadgeVisible(), "Счетчик корзины не отображается");
-        Assertions.assertEquals(TestData.CART_BADGE_COLOR, productsPage.getCartCounterColor(),
-                "Цвет фона счетчика корзины не соответствует ожидаемому");
-        Assertions.assertEquals("1", productsPage.getCartBadgeCount(),
-                "Счетчик корзины не показывает верное количество");
+        softly.assertThat(productsPage.isCartBadgeVisible())
+                .as("Счетчик корзины не отображается").isTrue();
+        softly.assertThat(productsPage.getCartCounterColor())
+                .as("Цвет фона счетчика корзины не соответствует ожидаемому")
+                .isEqualTo(TestData.CART_BADGE_COLOR);
+        softly.assertThat(productsPage.getCartBadgeCount())
+                .as("Счетчик корзины не показывает верное количество")
+                .isEqualTo("1");
+        softly.assertAll();
     }
 
     @TmsLink("Saucedemo_88")
@@ -50,8 +54,11 @@ public class ProductsTest extends BaseTest {
     public void addItemsToCart() {
         productsPage.addItemsToCart(3);
 
-        Assertions.assertTrue(productsPage.isCartBadgeVisible(), "Счетчик корзины не отображается");
-        Assertions.assertEquals("3", productsPage.getCartBadgeCount(),
-                "Счетчик корзины не показывает верное количество");
+        softly.assertThat(productsPage.isCartBadgeVisible())
+                .as("Счетчик корзины не отображается").isTrue();
+        softly.assertThat(productsPage.getCartBadgeCount())
+                .as("Счетчик корзины не показывает верное количество")
+                .isEqualTo("3");
+        softly.assertAll();
     }
 }
