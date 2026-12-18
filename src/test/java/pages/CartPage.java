@@ -35,9 +35,7 @@ public class CartPage extends BasePage {
     @Step("Проверяем, что названия товаров в корзине соответствуют ожидаемым")
     public ArrayList<String> getProductsNames() {
         List<WebElement> allProducts = driver.findElements(productName);
-
         ArrayList<String> names = new ArrayList<>();
-
         for (WebElement product : allProducts) {
             String productName = product.getText();
             names.add(productName);

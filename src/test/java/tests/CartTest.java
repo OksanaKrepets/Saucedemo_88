@@ -45,25 +45,30 @@ public class CartTest extends BaseTest {
     public void checkCartContents() {
         productsPage.openCart();
 
-        Assertions.assertTrue(cartPage.cartCounterIsVisible(),
-                "Счетчик корзины не отображается");
-        Assertions.assertEquals(productsInCart.size(), cartPage.getCartCounterValue(),
-                "Счетчик корзины не показывает верно количество добавленных товаров");
-        Assertions.assertEquals(TestData.CART_URL, cartPage.getCurrentUrl(), "Страница корзины не открылась");
-        Assertions.assertEquals(CART.getDisplayName(), cartPage.getPageTitle(),
-                "Заголовок страницы корзины некорректный");
+        softly.assertThat(cartPage.cartCounterIsVisible())
+                .as("Счетчик корзины не отображается").isTrue();
+        softly.assertThat(cartPage.getCartCounterValue())
+                .as("Счетчик корзины не показывает верно количество добавленных товаров")
+                .isEqualTo(productsInCart.size());
+        softly.assertThat(cartPage.getCurrentUrl())
+                .as("Страница корзины не открылась").isEqualTo(TestData.CART_URL);
+        softly.assertThat(cartPage.getPageTitle())
+                .as("Заголовок страницы корзины некорректный").isEqualTo(CART.getDisplayName());
 
         List<String> expectedGoodsNames = new ArrayList<>();
-
         for (Product product : productsInCart) {
             expectedGoodsNames.add(product.getDisplayName());
         }
+
         List<String> actualGoodsNames = cartPage.getProductsNames();
 
-        Assertions.assertEquals(expectedGoodsNames.size(), actualGoodsNames.size(),
-                "Количество товаров в корзине не соответствует ожидаемому");
-        Assertions.assertEquals(expectedGoodsNames, actualGoodsNames,
-                "Названия товаров в корзине не соответствуют ожидаемым");
+        softly.assertThat(actualGoodsNames.size())
+                .as("Количество товаров в корзине не соответствует ожидаемому")
+                .isEqualTo(expectedGoodsNames.size());
+        softly.assertThat(actualGoodsNames)
+                .as("Названия товаров в корзине не соответствуют ожидаемым")
+                .isEqualTo(expectedGoodsNames);
+        softly.assertAll();
     }
 
     @TmsLink("Saucedemo_88")
@@ -78,8 +83,11 @@ public class CartTest extends BaseTest {
     public void checkCheckoutButton() {
         productsPage.openCart();
 
-        Assertions.assertTrue(cartPage.checkoutButtonIsVisible(), "Кнопка Checkout не отображается");
-        Assertions.assertEquals(TestData.CHECKOUT_BUTTON_COLOR, cartPage.getCheckoutButtonColor(),
-                "Цвет фона кнопки Checkout не соответствует ожидаемому");
+        softly.assertThat(cartPage.checkoutButtonIsVisible())
+                .as("Кнопка Checkout не отображается").isTrue();
+        softly.assertThat(cartPage.getCheckoutButtonColor())
+                .as("Цвет фона кнопки Checkout не соответствует ожидаемому")
+                .isEqualTo(TestData.CHECKOUT_BUTTON_COLOR);
+        softly.assertAll();
     }
 }

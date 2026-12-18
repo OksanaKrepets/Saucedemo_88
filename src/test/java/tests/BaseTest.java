@@ -1,6 +1,7 @@
 package tests;
 
 import io.qameta.allure.Step;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -16,33 +17,45 @@ import java.time.Duration;
 
 @ExtendWith(AllureScreenshotExtension.class)
 public class BaseTest {
-    public WebDriver driver;
-    LoginPage loginPage;
-    ProductsPage productsPage;
-    CartPage cartPage;
+    private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
+
+    protected LoginPage loginPage;
+    protected ProductsPage productsPage;
+    protected CartPage cartPage;
+    protected SoftAssertions softly;
 
     @Step("Запускаем браузер")
     @BeforeEach
     public void setUp() {
+        softly = new SoftAssertions();
         ChromeOptions options = new ChromeOptions();
 
-        options.addArguments("headless");
-        options.addArguments("start-maximized");
-        options.addArguments("incognito");
-        options.addArguments("window-size=1920,1080");
+        options.addArguments("--headless=new");
+        options.addArguments("--incognito");
+        options.addArguments("--window-size=1920,1080");
 
-        driver = new ChromeDriver(options);
+        WebDriver driver = new ChromeDriver(options);
+        DRIVER.set(driver);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4));
         loginPage = new LoginPage(driver);
         productsPage = new ProductsPage(driver);
         cartPage = new CartPage(driver);
     }
 
+    public WebDriver getDriver() {
+        return DRIVER.get();
+    }
+
     @Step("Закрываем браузер")
     @AfterEach
     public void tearDown() {
+        WebDriver driver = DRIVER.get();
         if (driver != null) {
-            driver.quit();
+            try {
+                driver.quit();
+            } finally {
+                DRIVER.remove();
+            }
         }
     }
 }

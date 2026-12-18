@@ -12,8 +12,6 @@ import user.User;
 import java.util.stream.Stream;
 
 import static enums.TitleNaming.PRODUCTS;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.*;
 
 @Epic("Авторизация")
@@ -53,9 +51,11 @@ public class LoginTest extends BaseTest {
     public void invalidLogin(User user, String expectedError) {
         loginPage.login(user);
 
-        assertTrue(loginPage.errorMsgVisible(), "Сообщение об ошибке не отображается");
-        assertEquals(expectedError, loginPage.getErrorMsgText(),
-                "Текст ошибки не соответствует ожидаемому");
+        softly.assertThat(loginPage.errorMsgVisible())
+                .as("Сообщение об ошибке не отображается").isTrue();
+        softly.assertThat(loginPage.getErrorMsgText())
+                .as("Текст ошибки не соответствует ожидаемому").isEqualTo(expectedError);
+        softly.assertAll();
     }
 
     @TmsLink("Saucedemo_88")
@@ -71,10 +71,12 @@ public class LoginTest extends BaseTest {
     public void correctLogin() {
         loginPage.login(withAdminPermission());
 
-        assertEquals(TestData.PRODUCTS_URL, productsPage.getCurrentUrl(),
-                "Страница каталога не открылась");
-        assertTrue(productsPage.pageTitleVisible(), "Заголовок страницы не отображается");
-        assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText(),
-                "Заголовок страницы не соответствует");
+        softly.assertThat(productsPage.getCurrentUrl())
+                .as("Страница каталога не открылась").isEqualTo(TestData.PRODUCTS_URL);
+        softly.assertThat(productsPage.pageTitleVisible())
+                .as("Заголовок страницы не отображается").isTrue();
+        softly.assertThat(productsPage.getTitleText())
+                .as("Заголовок страницы не соответствует").isEqualTo(PRODUCTS.getDisplayName());
+        softly.assertAll();
     }
 }
