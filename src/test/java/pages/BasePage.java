@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.PropertyReader;
@@ -15,5 +16,10 @@ public abstract class BasePage {
     public BasePage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+    }
+
+    @Step("Проверяем, что текущий URL соответствует ожидаемому")
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
     }
 }

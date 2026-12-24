@@ -49,11 +49,6 @@ public class CartPage extends BasePage {
         return driver.findElement(title).getText();
     }
 
-    @Step("Проверяем, что текущий URL соответствует ожидаемому")
-    public String getCurrentUrl() {
-        return driver.getCurrentUrl();
-    }
-
     @Step("Проверяем, что кнопка Checkout отображается")
     public boolean checkoutButtonIsVisible() {
         return driver.findElement(checkoutButton).isDisplayed();
