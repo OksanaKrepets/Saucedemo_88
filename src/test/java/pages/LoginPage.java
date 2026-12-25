@@ -20,15 +20,25 @@ public class LoginPage extends BasePage {
     }
 
     @Step("Открываем нужную страницу")
-    public void open() {
+    public LoginPage open() {
         driver.get(BASE_URL);
+        return this;
     }
 
     @Step("Авторизуемся под кредами: {user.email}, {user.password}")
-    public void login(User user) {
+    public ProductsPage login(User user) {
         driver.findElement(loginInput).sendKeys(user.getEmail());
         driver.findElement(passwordInput).sendKeys(user.getPassword());
         driver.findElement(submitBtn).click();
+        return new ProductsPage(driver);
+    }
+
+    @Step("Пытаемся авторизоваться с некорректными данными: {user.email}, {user.password}")
+    public LoginPage loginExpectingError(User user) {
+        driver.findElement(loginInput).sendKeys(user.getEmail());
+        driver.findElement(passwordInput).sendKeys(user.getPassword());
+        driver.findElement(submitBtn).click();
+        return this;
     }
 
     @Step("Проверяем, что сообщение об ошибке отображается")

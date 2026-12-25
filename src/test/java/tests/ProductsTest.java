@@ -14,8 +14,8 @@ import static user.UserFactory.withAdminPermission;
 public class ProductsTest extends BaseTest {
     @BeforeEach
     public void loginToProductsPage() {
-        loginPage.open();
-        loginPage.login(withAdminPermission());
+        loginPage.open()
+                .login(withAdminPermission());
     }
 
     @TmsLink("Saucedemo_88")

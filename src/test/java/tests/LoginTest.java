@@ -49,7 +49,7 @@ public class LoginTest extends BaseTest {
     @Order(2)
     @Tag("login")
     public void invalidLogin(User user, String expectedError) {
-        loginPage.login(user);
+        loginPage.loginExpectingError(user);
 
         softly.assertThat(loginPage.errorMsgVisible())
                 .as("Сообщение об ошибке не отображается").isTrue();

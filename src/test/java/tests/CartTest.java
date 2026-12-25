@@ -16,20 +16,13 @@ import static user.UserFactory.withAdminPermission;
 @Owner("Имя Фамилия @Chat")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class CartTest extends BaseTest {
-    private final List<Product> productsInCart = List.of(
-            Product.BIKE_LIGHT,
-            Product.FLEECE_JACKET,
-            Product.T_SHIRT_RED
-    );
+    private final List<Product> productsInCart = List.of(Product.values()).subList(0, 3);
 
     @BeforeEach
     public void setUpCart() {
-        loginPage.open();
-        loginPage.login(withAdminPermission());
-
-        for (Product product : productsInCart) {
-            productsPage.addItemToCart(product);
-        }
+        loginPage.open()
+                .login(withAdminPermission())
+                .addItemsToCart(productsInCart.size());
     }
 
     @TmsLink("Saucedemo_88")

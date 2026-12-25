@@ -29,31 +29,28 @@ public class ProductsPage extends BasePage {
         return driver.findElement(title).getText();
     }
 
-    @Step("Проверяем, что текущий URL соответствует ожидаемому")
-    public String getCurrentUrl() {
-        return driver.getCurrentUrl();
-    }
-
     @Step("Открываем корзину")
-    public void openCart() {
+    public CartPage openCart() {
         driver.findElement(cartIcon).click();
+        return new CartPage(driver);
     }
 
     @Step("Добавляем товар в корзину")
-    public void addItemToCart(Product product) {
+    public ProductsPage addItemToCart(Product product) {
         By addToCartBtn = By.cssSelector(DATA_TEST_PATTERN.formatted("add-to-cart-" + product.getItemId()));
         driver.findElement(addToCartBtn).click();
+        return this;
     }
 
     @Step("Добавляем несколько товаров в корзину")
-    public void addItemsToCart(int count) {
+    public ProductsPage addItemsToCart(int count) {
         Product[] products = Product.values();
 
         for (int i = 0; i < count; i++) {
             addItemToCart(products[i]);
         }
+        return this;
     }
-
     @Step("Проверяем, что счетчик корзины отображается")
     public boolean isCartBadgeVisible() {
         return !driver.findElements(cartBadge).isEmpty();
